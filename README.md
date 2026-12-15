@@ -18,3 +18,7 @@ Tuku owns organisations, domains, subscriptions, entitlements, provisioning, mai
 - `integrations/impactos` — staff lifecycle provisioning contract
 
 Brand assets are placeholders by design and can be replaced later without changing application structure.
+
+## JakeOS inbox integration
+
+See [Hostinger Mail configuration](docs/hostinger-mail.md) for the read-only REST adapter, mailbox allowlist, authenticated webhook invalidation and optional IMAP fallback. Live credentials belong in the server secret store.

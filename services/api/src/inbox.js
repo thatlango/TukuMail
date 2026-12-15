@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { messageKey } from "./hostinger.js";
 
 const clean = (v, n) => String(v ?? "").replace(/[\x00-\x1f\x7f]/g," ").trim().slice(0,n);
 const equal = (a,b) => {
@@ -44,13 +45,13 @@ export async function readMailbox(account, createClient) {
           const date=new Date(m.internalDate);
           if (!Number.isFinite(date.getTime())) continue;
           const sender=m.envelope?.from?.[0];
-          messages.push({id:String(client.mailbox.uidValidity)+":"+m.uid,source:"tuku",account:account.email,
+          messages.push({id:messageKey(account.email,m.envelope?.messageId,"imap:"+String(client.mailbox.uidValidity)+":"+m.uid),source:"tuku",account:account.email,
             sender:clean(sender?.name||sender?.address||"Unknown sender",160),
             subject:clean(m.envelope?.subject||"(No subject)",240),
             receivedAt:date.toISOString(),unread:!m.flags?.has("\\Seen"),priority:!!m.flags?.has("\\Flagged")});
         }
       }
-      return {account:account.email,status:"connected",unreadCount:Number.isSafeInteger(status.unseen)?status.unseen:null,messages};
+      return {account:account.email,status:"connected",transport:"imap",unreadCount:Number.isSafeInteger(status.unseen)&&status.unseen>=0?status.unseen:null,messages};
     } finally { lock.release(); }
   } finally { client.close(); }
 }
