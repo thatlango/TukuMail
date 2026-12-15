@@ -1,4 +1,5 @@
 import http from "node:http";
+import { inboxRoute } from "./inbox.js";
 import { capabilities, tukumailContractVersion } from "../../../packages/contracts/src/index.js";
 import { UnconfiguredMailEngine } from "../../engine/src/index.js";
 
@@ -13,6 +14,7 @@ function json(res, status, body) {
 export function createServer() {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://localhost");
+    if (req.method === "GET" && url.pathname === "/v1/inbox") return inboxRoute(req, res, json);
     if (req.method === "GET" && url.pathname === "/health") {
       return json(res, 200, { status: "ok", service: "tukumail-api", contractVersion: tukumailContractVersion });
     }
