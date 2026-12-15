@@ -1,4 +1,6 @@
 import http from "node:http";
+import { createInboxGateway } from "./gateway.js";
+import { createHostingerWebhook } from "./webhooks.js";
 import { capabilities, tukumailContractVersion } from "../../../packages/contracts/src/index.js";
 import { UnconfiguredMailEngine } from "../../engine/src/index.js";
 
@@ -10,9 +12,13 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-export function createServer() {
+export function createServer(options={}) {
+  const gateway=createInboxGateway(options);
+  const webhook=createHostingerWebhook(gateway,options);
   return http.createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://localhost");
+    if (req.method === "GET" && url.pathname === "/v1/inbox") return gateway.route(req, res, json);
+    if (req.method === "POST" && url.pathname === "/v1/webhooks/hostinger") return webhook.route(req,res,json);
     if (req.method === "GET" && url.pathname === "/health") {
       return json(res, 200, { status: "ok", service: "tukumail-api", contractVersion: tukumailContractVersion });
     }
