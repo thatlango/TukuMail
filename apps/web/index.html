@@ -14,11 +14,11 @@
   <meta property="og:description" content="Business email infrastructure for domains, mailboxes, aliases, quotas and administration." />
   <meta name="twitter:card" content="summary" />
   <style>
-    :root{font-family:Inter,system-ui,sans-serif;color:#17221d;background:#f6f7f4}
-    *{box-sizing:border-box}body{margin:0}.shell{min-height:100vh;display:grid;grid-template-columns:280px 1fr}
-    aside{padding:var(--spacing-cluster-section);background:#173c35;color:white}main{padding-block:var(--spacing-cluster-major)}.card{background:white;border:1px solid #dde4df;border-radius:20px;padding:var(--spacing-cluster-component);max-width:760px}
+    :root{color:#17221d;background:#f6f7f4}
+    *{box-sizing:border-box}body{margin:0}.shell{min-height:100vh;display:grid;grid-template-columns:16rem minmax(0,1fr)}
+    aside{padding:var(--spacing-cluster-section);background:#173c35;color:white}main{padding-block:var(--spacing-cluster-major)}.card{background:white;border:1px solid #dde4df;border-radius:var(--radius-lg);padding:var(--spacing-cluster-component);max-width:48rem}
     .muted{color:#68736d}.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:#e9f4ef;color:#245b4f;font-size:12px;font-weight:700}
-    @media(max-width:760px){.shell{grid-template-columns:1fr}aside{display:none}main{padding-block:var(--spacing-cluster-section)}}
+    @media(max-width:47.99rem){.shell{grid-template-columns:1fr}aside{display:none}main{padding-block:var(--spacing-cluster-section)}}
   </style>
   <link rel="stylesheet" href="./tds-2.0.css" />
   <link rel="stylesheet" href="./tds-mail.css" />
@@ -27,10 +27,10 @@
   <div class="shell">
     <aside><strong>TukuMail</strong><p>Inbox<br><br>Sent<br><br>Drafts<br><br>Admin</p></aside>
     <main class="tds-frame">
-      <span class="pill">Platform foundation</span>
+      <span class="pill">TukuMail · Platform foundation</span>
       <h1 class="t-page-title">Business email, owned as infrastructure.</h1>
       <div class="card">
-        <h2>Control plane ready for integration</h2>
+        <h2 class="t-section-title">Control plane ready for integration</h2>
         <p class="muted t-body-sm">Domain, mailbox, alias, quota and audit contracts will live here. SMTP/IMAP transport remains behind the engine boundary until a standards-compliant engine is connected and certified.</p>
       </div>
     </main>
